@@ -57,7 +57,7 @@ pipeline
                 sh '''
                 
                 
-                docker login "$HARBOR_URL" -u "$HARBOR_USERNAME" --password-stdin
+               echo "$HARBOR_PASSWORD" | docker login "$HARBOR_URL" -u "$HARBOR_USERNAME" --password-stdin
                 '''
                 
             }
