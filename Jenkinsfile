@@ -42,6 +42,28 @@ pipeline
                 '''
             }
         }
+
+
+        stage('harbor login')
+      {
+        steps {
+           withCredentials([
+            usernamePassword(
+                credentialsId: 'harbor-admin'
+                usernameVariable: 'HARBOR_USERNAME'
+                passwordVariable: 'HARBOR_PASSWORD'
+                )
+            ]){
+                sh '''
+                docker login
+                
+                "HARBOR_URL" -u "HARBOR_USERNAME" --password-stdin
+                '''
+                
+            }
+        
+    }
+}
     }
     
     
