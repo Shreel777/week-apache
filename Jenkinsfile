@@ -80,6 +80,28 @@ pipeline
     
     
 }
+
+
+stage('pull from harbor')
+{
+    
+    steps {
+       sh ''' 
+         docker pull ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:${BUILD_NUMBER}
+        docker pull ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:latest
+'''
+    }
+}
+
+stage('deploy container')
+{
+    steps{
+    sh '''
+    docker rm -f apache-cicd-cont || true
+    docker run -d --name apache-cicd-cont --restart unless-stopped -p 18088:80 ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:${BUILD_NUMBER}
+    '''
+    }
+}
     }
     
     
