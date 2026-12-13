@@ -1,0 +1,48 @@
+pipeline
+{
+    agent any
+    
+    environment {
+        
+        IMAGE_NAME= "apache-cicd-new"
+        HARBOR_URL= "10.0.0.41:8081"
+        HARBOR_PROJECT= "apache-cicd-project"
+    }
+    
+    stages {
+        
+        stage('checkout scm'){
+            steps {
+                
+                echo "checking out scm"
+                checkout scm
+            }
+        }
+        
+        stage('verify source code'){
+            
+            steps{
+                
+                sh '''
+                    echo "verifying source code"
+                    ls -l
+                    pwd
+                    test -f Dockerfile
+                    test -f apache/html/index.html
+                    '''
+            }
+        }
+        
+        stage('build image and tag')
+        {
+            steps{
+                sh '''
+                docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .
+                docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${IMAGE_NAME}:latest
+                '''
+            }
+        }
+    }
+    
+    
+}
