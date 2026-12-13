@@ -38,7 +38,9 @@ pipeline
             steps{
                 sh '''
                 docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} .
-                docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${IMAGE_NAME}:latest
+                docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:latest
+
+               docker tag ${IMAGE_NAME}:${BUILD_NUMBER} ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:${BUILD_NUMBER}
                 '''
             }
         }
