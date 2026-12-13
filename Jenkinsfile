@@ -64,6 +64,20 @@ pipeline
         
     }
 }
+
+
+     stage('push into harbor')
+   {
+    steps {
+        sh '''
+        docker push ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:${BUILD_NUMBER}
+        docker push ${HARBOR_URL}/${HARBOR_PROJECT}/${IMAGE_NAME}:latest
+        
+        '''   
+    }
+    
+    
+}
     }
     
     
