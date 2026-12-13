@@ -49,8 +49,8 @@ pipeline
         steps {
            withCredentials([
             usernamePassword(
-                credentialsId: 'harbor-admin'
-                usernameVariable: 'HARBOR_USERNAME'
+                credentialsId: 'harbor-admin',
+                usernameVariable: 'HARBOR_USERNAME',
                 passwordVariable: 'HARBOR_PASSWORD'
                 )
             ]){
