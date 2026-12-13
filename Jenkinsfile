@@ -6,7 +6,7 @@ pipeline
         
         IMAGE_NAME= "apache-cicd-new"
         HARBOR_URL= "10.0.0.41:8081"
-        HARBOR_PROJECT= "apache-cicd-project"
+        HARBOR_PROJECT= "apache-cicd-new"
     }
     
     stages {
